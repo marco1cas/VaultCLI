@@ -1,0 +1,20 @@
+gitignore
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+
+# Archivos de vault (¡críticos! no subir bóvedas reales)
+*.vault
+*.vault.bak
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Rider / VS
+.idea/
+*.DotSettings.user
