@@ -10,77 +10,87 @@
 
 ---
 
-## Características Principales
+## 📸 Capturas
 
-* **Generación Criptográficamente Segura (CSPRNG):** Crea contraseñas aleatorias utilizando `System.Security.Cryptography.RandomNumberGenerator`, evitando la predictibilidad de `System.Random`.
-* **Análisis de Entropía y Fortaleza:** Calcula los bits de entropía reales (\(E = L \times \log_2(N)\)) y clasifica la resistencia frente a ataques de fuerza bruta.
-* **Validación de Políticas de Seguridad:** Verifica longitud mínima, uso de mayúsculas, minúsculas, números, símbolos y detecta patrones débiles comunes.
-* **Gestión de Cuentas en Memoria:** Permite registrar, listar, buscar y eliminar credenciales de forma estructurada aplicando principios de Programación Orientada a Objetos (POO).
-
----
-
-## 📸 Capturas de Pantalla
-
-### 1. Menú Principal
-![Menú Principal](docs/screenshots/menu.png)
-
-### 2. Generador de Contraseñas Seguras (CSPRNG)
-![Generar Contraseña](docs/screenshots/generar.png)
-
-### 3. Evaluación de Entropía y Políticas
-![Evaluar Contraseña](docs/screenshots/evaluar.png)
+| Menú principal | Generador | Analizador |
+|---|---|---|
+| ![menu](docs/screenshots/menu.png) | ![gen](docs/screenshots/generar.png) | ![eval](docs/screenshots/evaluar.png) |
 
 ---
 
-## Arquitectura del Proyecto
+## Funcionalidades
 
-El código fuente sigue el principio de responsabilidad única (SRP), separando la lógica de negocio, el análisis criptográfico y la interfaz de usuario:
+- **Autenticación** con master password (3 intentos, comparación 
+  *constant-time*).
+- **Generador de contraseñas** criptográficamente seguras 
+  (`RandomNumberGenerator`), con garantía de las 4 categorías y mezcla 
+  Fisher–Yates.
+- **Análisis de fortaleza** por puntuación y **entropía de Shannon** 
+  (`H = L · log₂(N)`).
+-  **CRUD de cuentas** (servicio + usuario + contraseña) en memoria.
+-  **UI de consola** con semáforo de seguridad por colores.
 
-```text
-VaultCLI/
-├── docs/
-│   └── screenshots/          # Evidencia visual de ejecución
-├── src/
-│   └── VaultCLI/
-│       ├── Program.cs              # Punto de entrada y menú interactivo CLI
-│       ├── Cuenta.cs               # Modelo de datos de cada credencial
-│       ├── GestorVault.cs          # Lógica CRUD de administración de cuentas
-│       ├── AnalizadorPassword.cs   # Cálculo de entropía, validación y CSPRNG
-│       └── VaultCLI.csproj         # Configuración del proyecto .NET
-├── LIMITACIONES.md           # Autocrítica técnica y roadmap de seguridad
-├── LICENSE                   # Licencia MIT
-└── README.md                 # Documentación principal
+---
+
+## Conceptos técnicos aplicados
+
+| Concepto | Dónde | Referencia |
+|---|---|---|
+| Entropía de Shannon | `AnalizadorPassword.CalcularEntropia` | Teoría de la información (Shannon, 1948) |
+| CSPRNG | `GenerarContrasenaSegura` | `System.Security.Cryptography.RandomNumberGenerator` |
+| Fisher–Yates shuffle | `MezclarString` | Algoritmo de mezcla uniforme (Knuth) |
+| Timing-safe comparison | `GestorVault.Autenticar` | `CryptographicOperations.FixedTimeEquals` |
+| Rate limiting | `MAX_INTENTOS = 3` | Mitigación básica de fuerza bruta |
+
+---
+
+## Arquitectura
+
+```
+Program.cs              → Vista / UI de consola
+GestorVault.cs          → Lógica de negocio (auth + CRUD)
+Cuenta.cs               → Modelo / Entidad
+AnalizadorPassword.cs   → Utilidad estática (entropía, generación, validación)
 ```
 
----
-
-## Cómo Ejecutar el Proyecto
-
-### Requisitos Previos
-* [.NET SDK 8.0](https://microsoft.com) o superior instalado.
-* Git instalado en tu sistema.
-
-### Pasos de Instalación y Uso
-
-1. **Clona el repositorio:**
-   ```bash
-   git clone https://github.com
-   cd VaultCLI
-   ```
-
-2. **Ejecuta la aplicación desde la raíz:**
-   ```bash
-   dotnet run --project src/VaultCLI
-   ```
+Principios POO aplicados:
+- **Encapsulamiento** — `Cuenta` con atributos privados y propiedades.
+- **Abstracción** — `AnalizadorPassword` oculta los algoritmos.
+- **Polimorfismo** — `Cuenta.ToString()` sobrescrito.
+- **Composición** — `GestorVault` contiene `List<Cuenta>`.
+- **Encapsulamiento defensivo** — `ObtenerTodasLasCuentas()` devuelve copia.
 
 ---
 
-## Seguridad y Limitaciones
+## Cómo ejecutarlo
 
-Este proyecto fue construido para demostrar fundamentos de desarrollo seguro y análisis de contraseñas. Para conocer los vectores de ataque actuales (como falta de persistencia cifrada con AES-256-GCM, derivación de claves con Argon2id y limpieza de memoria `SecureString`), consulta el documento detallado en [LIMITACIONES.md](LIMITACIONES.md).
+### Requisitos
+- .NET 6 SDK o superior ([descargar](https://dotnet.microsoft.com/download))
+
+### Pasos
+```bash
+git clone https://github.com/TU_USUARIO/VaultCLI.git
+cd VaultCLI/src/VaultCLI
+dotnet run
+```
+
+Master password por defecto: `Admin123!` (cámbiala en `GestorVault.cs`).
+
+---
+
+## Roadmap (v2)
+
+Ver [LIMITACIONES.md](LIMITACIONES.md) para el detalle. Resumen:
+
+- [ ] Cifrado en reposo con **AES-256-GCM**.
+- [ ] Derivación de clave con **PBKDF2** (600k iteraciones, OWASP 2023).
+- [ ] Persistencia cifrada en archivo `.vault`.
+- [ ] Comprobación de contraseñas filtradas vía **HIBP** (k-anonymity).
+- [ ] Alineación completa con **NIST SP 800-63B**.
+- [ ] Tests unitarios con xUnit.
 
 ---
 
 ## Licencia
 
-Este proyecto está bajo la **Licencia MIT**. Consulta el archivo [LICENSE](LICENSE) para más detalles.
+MIT — ver [LICENSE](LICENSE).
