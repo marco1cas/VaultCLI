@@ -1,0 +1,29 @@
+/home/marcosanchez/Documents/C# - Proyecto/VaultCLI/obj/Debug/net8.0/VaultCLI.GeneratedMSBuildEditorConfig.editorconfig
+/home/marcosanchez/Documents/C# - Proyecto/VaultCLI/obj/Debug/net8.0/VaultCLI.AssemblyInfoInputs.cache
+/home/marcosanchez/Documents/C# - Proyecto/VaultCLI/obj/Debug/net8.0/VaultCLI.AssemblyInfo.cs
+/home/marcosanchez/Documents/C# - Proyecto/VaultCLI/obj/Debug/net8.0/VaultCLI.csproj.CoreCompileInputs.cache
+/home/marcosanchez/Documents/C# - Proyecto/VaultCLI/bin/Debug/net8.0/VaultCLI
+/home/marcosanchez/Documents/C# - Proyecto/VaultCLI/bin/Debug/net8.0/VaultCLI.deps.json
+/home/marcosanchez/Documents/C# - Proyecto/VaultCLI/bin/Debug/net8.0/VaultCLI.runtimeconfig.json
+/home/marcosanchez/Documents/C# - Proyecto/VaultCLI/bin/Debug/net8.0/VaultCLI.dll
+/home/marcosanchez/Documents/C# - Proyecto/VaultCLI/bin/Debug/net8.0/VaultCLI.pdb
+/home/marcosanchez/Documents/C# - Proyecto/VaultCLI/obj/Debug/net8.0/VaultCLI.dll
+/home/marcosanchez/Documents/C# - Proyecto/VaultCLI/obj/Debug/net8.0/refint/VaultCLI.dll
+/home/marcosanchez/Documents/C# - Proyecto/VaultCLI/obj/Debug/net8.0/VaultCLI.pdb
+/home/marcosanchez/Documents/C# - Proyecto/VaultCLI/obj/Debug/net8.0/VaultCLI.genruntimeconfig.cache
+/home/marcosanchez/Documents/C# - Proyecto/VaultCLI/obj/Debug/net8.0/ref/VaultCLI.dll
+/home/usuario07/Descargas/VaultCLI/src/VaultCLI/bin/Debug/net8.0/VaultCLI
+/home/usuario07/Descargas/VaultCLI/src/VaultCLI/bin/Debug/net8.0/VaultCLI.deps.json
+/home/usuario07/Descargas/VaultCLI/src/VaultCLI/bin/Debug/net8.0/VaultCLI.runtimeconfig.json
+/home/usuario07/Descargas/VaultCLI/src/VaultCLI/bin/Debug/net8.0/VaultCLI.dll
+/home/usuario07/Descargas/VaultCLI/src/VaultCLI/bin/Debug/net8.0/VaultCLI.pdb
+/home/usuario07/Descargas/VaultCLI/src/VaultCLI/obj/Debug/net8.0/VaultCLI.GeneratedMSBuildEditorConfig.editorconfig
+/home/usuario07/Descargas/VaultCLI/src/VaultCLI/obj/Debug/net8.0/VaultCLI.AssemblyInfoInputs.cache
+/home/usuario07/Descargas/VaultCLI/src/VaultCLI/obj/Debug/net8.0/VaultCLI.AssemblyInfo.cs
+/home/usuario07/Descargas/VaultCLI/src/VaultCLI/obj/Debug/net8.0/VaultCLI.csproj.CoreCompileInputs.cache
+/home/usuario07/Descargas/VaultCLI/src/VaultCLI/obj/Debug/net8.0/VaultCLI.sourcelink.json
+/home/usuario07/Descargas/VaultCLI/src/VaultCLI/obj/Debug/net8.0/VaultCLI.dll
+/home/usuario07/Descargas/VaultCLI/src/VaultCLI/obj/Debug/net8.0/refint/VaultCLI.dll
+/home/usuario07/Descargas/VaultCLI/src/VaultCLI/obj/Debug/net8.0/VaultCLI.pdb
+/home/usuario07/Descargas/VaultCLI/src/VaultCLI/obj/Debug/net8.0/VaultCLI.genruntimeconfig.cache
+/home/usuario07/Descargas/VaultCLI/src/VaultCLI/obj/Debug/net8.0/ref/VaultCLI.dll
